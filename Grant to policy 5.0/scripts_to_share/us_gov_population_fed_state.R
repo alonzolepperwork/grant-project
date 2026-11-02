@@ -2,12 +2,12 @@
 # US-GOVERNMENT POPULATION BASELINE: FEDERAL vs STATE vs LOCAL
 # ============================================================================
 # the federal/state split reported for our IES-cited subset (see 05/06) answers
-# "of the US-government docs that cite IES research, how many are federal?". this
-# script answers the baseline question: across the ENTIRE Overton US-government
+# "of the US-government docs that cite IES research, how many are federal?"
+# the question: across the ENTIRE Overton US-government
 # population, what is the federal / state / local mix? it is the denominator that
 # shows whether the IES subset over- or under-represents any tier
 #
-# one pass over df_policy_doc_info.csv (~2.9 GB, no network): dedup docs, keep
+# one pass over df_policy_doc_info.csv: dedup docs, keep
 # source_type=government & country=USA, reduce each publisher to a normalized
 # slug, then classify the slug as Federal / State / Local from the committed
 # lookup and tally. 95.6% of US-gov docs sit on .gov hosts and all 130 distinct
