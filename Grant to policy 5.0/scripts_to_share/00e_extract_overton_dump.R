@@ -14,13 +14,14 @@
 #   3. document metadata  - one fread of df_policy_doc_info for both sets (00f+00g)
 #   4. classification streams - IPTC / SDG / granular topics             (was 00h)
 #
-# inputs (all under Overton_20260305/, at the project root since 2026-06-02):
-#   df_policy_to_doi.csv        (1.16 GB, 16.4M rows)
-#   df_policy_to_policy.csv     (478 MB,  5.3M rows)
-#   df_policy_doc_info.csv      (2.9 GB,  10.17M rows)   <- read once, used twice
-#   df_policy_classifications.csv (5.5 GB, 66.9M rows)
-#   df_policy_sdgcategories.csv   (1.26 GB, 17.5M rows)
-#   df_policy_topics.csv          (11 GB,  173.9M rows)
+# inputs (all under Overton_20260305/, at the project root since 2026-06-02).
+# The folder name is historical: it holds the corrected 2026-08-01 delivery.
+#   df_policy_to_doi.csv          (1.9 GB)
+#   df_policy_to_policy.csv       (0.9 GB, 10.4M edges)
+#   df_policy_doc_info.csv        (6.7 GB, 24.0M rows / 21.6M distinct docs)  <- read once, used twice
+#   df_policy_classifications.csv (12.1 GB, 151.2M rows)
+#   df_policy_sdgcategories.csv   (2.4 GB, 35.2M rows)
+#   df_policy_topics.csv          (20.6 GB, 338.8M rows)
 #   outputs/02_build_current_grant_doi_universe/table_01_current_grant_doi_pair_union.csv
 #
 # outputs (all small, cached under data/_rewrite_outputs/ for stage 02):
@@ -140,7 +141,7 @@ cat("  - genuinely new second-order:      ",
 ## 4. DOCUMENT METADATA (ONE fread, BOTH DOC SETS) ##
 #-------------------------------------------------------
 
-# the former 00f and 00g each fread this 2.9 GB / 10.17M-row file separately
+# the former 00f and 00g each fread this 6.7 GB / 24.0M-row file separately
 # here we read it ONCE and slice out both the first-order docs and the NEW
 # second-order docs (the ones not already covered as first-order). peak ~6 GB
 #

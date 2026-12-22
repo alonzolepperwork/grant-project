@@ -45,10 +45,11 @@ has evidence. *Network: EPMC/S2/Crossref.*
 -> Draft: **Methods / Data / Papers and DOIs** (empirical vs non-empirical
 classification; the 2,767 / 137 split).
 
-**`00e_extract_overton_dump.R`** - filters the local 2026-03-05 Overton dump to
+**`00e_extract_overton_dump.R`** - filters the local Overton dump (corrected 2026-08-01 delivery, in
+`Overton_20260305/`) to
 the IES-relevant first-order links, the policy->policy (second-order) edges, doc
 metadata, and the IPTC/SDG/topic classification streams. *Local only.*
--> Draft: **Methods / Data / Overton data** (the corpus, 10.17M docs) and the raw
+-> Draft: **Methods / Data / Overton data** (the corpus, 21.6M distinct docs) and the raw
 material for all linking/geography/category work downstream.
 
 ### Analysis (run in numeric order)
@@ -100,8 +101,8 @@ constructs: PART A the **DOI reach profile + the three Section C overlap
 matrices**; PART B the **9-path pathway lattice**.
 -> Draft: **Results / A** (pathway lattice), **Results / C** (DOI overlap 2x2
 matrices).
-(The survival / time-to-event datasets + the cure / hurdle models are a coauthor's
-downstream step, built from the shared master file - not part of this pipeline.)
+(The survival / time-to-event datasets and the cure / hurdle / count models are built
+from the megafile in `../../analysis_models/` - see its README and `run_all.R`.)
 
 **`09_descriptives_and_exhibits.R`** (former 08 + 10) - the output layer:
 descriptive tables + the shareable descriptives workbook, then the full
@@ -133,7 +134,7 @@ think-tank-vs-government "who cites first" finding).
 | Grants (528, type table) | `00a`, `01` | `table_02_current_grant_universe.csv` |
 | Papers and DOIs (2,904; empirical vs non-empirical) | `00b`, `00d`, `01`, `04` | `table_01_current_grant_doi_pair_union.csv` |
 | Meta-analyses (1,112->336->313) | `00c`, `02` | `table_11_meta_work_metadata.csv` |
-| Overton data (10.17M; gov/non-gov; category table) | `00e`, `02`, `05`, `06` (PART B) | `_overton_baseline/category_*.csv` |
+| Overton data (21.6M distinct docs; gov/non-gov; category table) | `00e`, `02`, `05`, `06` (PART B) | `_overton_baseline/category_*.csv` |
 
 ### Methods / B. Analysis
 | Draft element | Script(s) | Key output |

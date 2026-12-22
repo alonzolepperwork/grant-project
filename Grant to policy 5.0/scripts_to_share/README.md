@@ -5,12 +5,18 @@ cited in policy documents.
 
 The workflow is consolidated into 15 scripts, grouped by data source
 and the pipeline phase. All external responses are cached, so re-runs make no
-new API calls. (this was a headache before I figured it out)
+new API calls. 
 
 Paths use `here()`, which anchors to the project root, so these run from this
 folder. Before running anything that touches the network, set your email: the six
 network scripts carry `your_email_here@email.com` as a polite-pool placeholder, so
 search-and-replace it with your address across the folder.
+
+## Stage the public snapshot (run first on a fresh clone)
+
+`00_stage_public_data.R` copies the frozen award-page, ERIC, and grant-universe files
+from `../../public_data_github/` into the paths below, so you can reproduce the paper
+without re-scraping sites that have since changed. It never overwrites existing files.
 
 ## Acquisition (run first; each is independently cached)
 
@@ -47,8 +53,7 @@ shared setup runs once and results pass in memory.
 
 ## Run order / two-pass loops
 
-The analysis side has two intentional two-pass loops, same as the original
-pipeline:
+The analysis side has two intentional two-pass loops:
 - `04` writes the off-topic exclusion list that `01` reads, so a full refresh is
   `01 -> 04 -> 01`. On a first-ever run the list is simply absent and `01` proceeds.
 - `04`'s grant classifications optionally feed `03`'s covariate recovery; `03`
@@ -86,5 +91,3 @@ pipeline:
   high-resolution, with the four pathways to government policy marked on the flows
   (P1 direct, P2 via non-gov, P3 via meta, P4 via meta then non-gov). Writes
   `outputs/_sankey/sankey_grant_reach.{html,png}`.
-
-The originals in `scripts_rewrite/` are left untouched for diffing.

@@ -823,7 +823,7 @@ md <- c(md,
 md <- c(md, block(
   path = "Overton_20260305/df_policy_doc_info.csv",
   blurb = "One row per Overton policy document (~10.2M rows). Carries the doc's title, source, publication date, country, and series. Joined to the other dump files via `policy_document_id`.",
-  producer = "Overton 2026-03-05 full-database dump, extracted from `kellogg/*.json` by `process_overton_dump_to_df.ipynb`.",
+  producer = "Overton full-database dump (corrected 2026-08-01 delivery), extracted from `kellogg/*.json` by `process_overton_dump_to_df.ipynb`.",
   consumers = c("00f", "00g (metadata for second-order docs)", "05 (via filtered subset)"),
   cols = c(
     policy_document_id    = "Overton's unique policy document ID. Format `<source>-<32-char-hash>`. Stable within a dump; not guaranteed stable across dumps.",
